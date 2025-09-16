@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\kiran\\Documents\\Tourist_Safety\\backend\\logs\\.fbd5ac06b1595e26987f354639fa4a49b617e59d-audit.json",
+    "files": [
+        {
+            "date": 1758028362510,
+            "name": "C:\\Users\\kiran\\Documents\\Tourist_Safety\\backend\\logs\\combined-2025-09-16.log",
+            "hash": "9b8ac337000b667285f43733ec9c2539a1f56242f16a92c850ec8c19f3efcdef"
+        }
+    ],
+    "hashType": "sha256"
+}
