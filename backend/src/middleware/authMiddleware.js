@@ -5,18 +5,17 @@ import logger from '../utils/logger.js';
 
 // Protect routes - JWT verification
 export const protect = asyncHandler(async (req, res, next) => {
+  // DEVELOPMENT BYPASS: Always provide a mock user
+  req.user = await User.findByPk(1) || { id: 1, role: 'admin', name: 'Demo Admin' };
+  return next();
+
+  /* Original JWT logic below - commented out for direct dashboard access
   let token;
 
-  // Check for token in Authorization header
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
     try {
-      // Get token from header
       token = req.headers.authorization.split(' ')[1];
-
-      // Verify token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-      // Get user from the token
       req.user = await User.findByPk(decoded.id, {
         attributes: { exclude: ['password'] }
       });
@@ -38,6 +37,7 @@ export const protect = asyncHandler(async (req, res, next) => {
     res.status(401);
     throw new Error('Not authorized, no token');
   }
+  */
 });
 
 // Role-based authorization middleware

@@ -47,13 +47,17 @@ const GeoFence = sequelize.define('GeoFence', {
     },
   },
   fenceType: {
-    type: DataTypes.ENUM('safe_zone', 'restricted_area', 'high_alert', 'tourist_spot', 'emergency_service', 'other'),
+    type: DataTypes.ENUM('safe_zone', 'restricted_area', 'high_risk', 'restricted_zone', 'tourist_spot', 'emergency_service', 'other'),
     allowNull: false,
     validate: {
       notEmpty: {
         msg: 'Please specify the type of geofence',
       },
     },
+  },
+  sensitivityLevel: {
+    type: DataTypes.ENUM('low', 'medium', 'high', 'critical'),
+    defaultValue: 'low',
   },
   isActive: {
     type: DataTypes.BOOLEAN,

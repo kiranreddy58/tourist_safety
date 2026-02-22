@@ -22,11 +22,12 @@ const connectDB = async () => {
     // Test the connection
     await sequelize.authenticate();
     logger.info('SQLite database connected successfully');
-    
+
     // Sync all models
-    await sequelize.sync({ alter: true });
-    logger.info('Database synchronized');
-    
+    const force = process.env.DB_SYNC_FORCE === 'true';
+    await sequelize.sync({ force });
+    logger.info(`Database synchronized (force: ${force})`);
+
   } catch (error) {
     logger.error(`Error connecting to SQLite database: ${error.message}`);
     process.exit(1);

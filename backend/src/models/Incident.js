@@ -104,6 +104,15 @@ const Incident = sequelize.define('Incident', {
       max: 1,
     },
   },
+  firNumber: {
+    type: DataTypes.STRING,
+    unique: true,
+    allowNull: true,
+  },
+  metadata: {
+    type: DataTypes.JSON,
+    defaultValue: {},
+  },
   auditHash: {
     type: DataTypes.STRING,
     allowNull: true,
@@ -138,12 +147,12 @@ Incident.belongsTo(User, { foreignKey: 'assignedToId', as: 'assignedTo' });
 // Static method to get incidents within a radius (simplified for SQLite)
 Incident.getIncidentsInRadius = async function (coordinates, radius) {
   const [longitude, latitude] = coordinates;
-  
+
   // For SQLite, we'll use a simple bounding box calculation
   // In production, consider using PostGIS for proper geospatial queries
   const latRange = radius / 111000; // Rough conversion: 1 degree ≈ 111km
   const lngRange = radius / (111000 * Math.cos(latitude * Math.PI / 180));
-  
+
   return await this.findAll({
     where: {
       status: { [sequelize.Sequelize.Op.ne]: 'resolved' },
@@ -167,7 +176,7 @@ Incident.beforeSave(async (incident) => {
         `${incident.type}${incident.title}${incident.description}${incident.severity}${incident.status}${incident.userId}${Date.now()}`
       )
       .digest('hex');
-    
+
     incident.auditHash = hash;
   }
 });

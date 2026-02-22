@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { FaMapMarkedAlt, FaExclamationTriangle, FaUsers, FaShieldAlt, FaBars, FaPhone, FaLocationArrow, FaBell } from 'react-icons/fa';
+import { FaMapMarkedAlt, FaExclamationTriangle, FaUsers, FaShieldAlt, FaBars, FaPhone, FaLocationArrow, FaBell, FaGlobe } from 'react-icons/fa';
 import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import SOSButton from '../components/SOSButton';
 import StatsDashboard from '../components/StatsDashboard';
 import AlertSystem from '../components/AlertSystem';
 import MapView from '../components/MapView';
-import { userAPI, alertAPI, emergencyAPI } from '../services/api';
-import { getCurrentPosition } from '../utils/geolocation';
+import { userAPI, alertAPI, emergencyAPI, geolocationAPI } from '../services/api';
 
 const DashboardContainer = styled.div`
   padding: 2rem 1rem;
@@ -153,14 +153,14 @@ const AlertItem = styled.div`
 
   svg {
     color: ${({ severity }) => {
-      switch (severity) {
-        case 'critical': return '#dc2626';
-        case 'high': return '#dc2626';
-        case 'medium': return '#f59e0b';
-        case 'low': return '#10b981';
-        default: return '#6b7280';
-      }
-    }};
+    switch (severity) {
+      case 'critical': return '#dc2626';
+      case 'high': return '#dc2626';
+      case 'medium': return '#f59e0b';
+      case 'low': return '#10b981';
+      default: return '#6b7280';
+    }
+  }};
     margin-top: 0.2rem;
   }
 
@@ -182,6 +182,25 @@ const AlertItem = styled.div`
   }
 `;
 
+const LanguageSelector = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
+  
+  select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-weight: 500;
+    cursor: pointer;
+  }
+`;
+
 const LocationSection = styled.div`
   background: white;
   border-radius: 12px;
@@ -191,10 +210,10 @@ const LocationSection = styled.div`
   h3 {
     margin: 0 0 1rem 0;
     color: ${({ theme }) => theme.colors.dark};
-  })
-  };
+  }
+`;
 
-  const SidebarHeader = styled.div`
+const SidebarHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -206,7 +225,7 @@ const LocationSection = styled.div`
   }
 `;
 
-  const SidebarToggle = styled.button`
+const SidebarToggle = styled.button`
   background: none;
   border: none;
   color: ${({ theme }) => theme.colors.dark};
@@ -220,13 +239,13 @@ const LocationSection = styled.div`
   }
 `;
 
-  const EmergencyContacts = styled.div`
+const EmergencyContacts = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
 `;
 
-  const ContactCard = styled.a`
+const ContactCard = styled.a`
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -261,7 +280,7 @@ const LocationSection = styled.div`
   }
 `;
 
-  const LocationInfo = styled.div`
+const LocationInfo = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -286,6 +305,7 @@ const LocationSection = styled.div`
 const Dashboard = () => {
   const { user } = useAuth();
   const { alerts, isConnected } = useSocket();
+  const { t, language, setLanguage } = useLanguage();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userStats, setUserStats] = useState({});
   const [nearbyAlerts, setNearbyAlerts] = useState([]);
@@ -296,34 +316,8 @@ const Dashboard = () => {
   useEffect(() => {
     const initializeDashboard = async () => {
       try {
-        // Get user location using browser geolocation
-        const getCurrentPosition = () => {
-          return new Promise((resolve, reject) => {
-            if (!navigator.geolocation) {
-              reject(new Error('Geolocation is not supported by this browser.'));
-              return;
-            }
-
-            navigator.geolocation.getCurrentPosition(
-              (position) => {
-                resolve({
-                  latitude: position.coords.latitude,
-                  longitude: position.coords.longitude
-                });
-              },
-              (error) => {
-                reject(error);
-              },
-              {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 300000
-              }
-            );
-          });
-        };
-
-        const position = await getCurrentPosition();
+        // Get user location using geolocationAPI
+        const position = await geolocationAPI.getCurrentPosition();
         const location = {
           latitude: position.latitude,
           longitude: position.longitude
@@ -350,8 +344,8 @@ const Dashboard = () => {
 
         // Fetch nearby alerts
         const alertsResponse = await alertAPI.getNearbyAlerts(
-          position.latitude, 
-          position.longitude, 
+          position.latitude,
+          position.longitude,
           10000
         );
         if (alertsResponse.success) {
@@ -376,7 +370,7 @@ const Dashboard = () => {
           latitude: 28.6139, // Default to New Delhi
           longitude: 77.2090
         });
-        
+
         // Still try to fetch other data with default location
         try {
           const statsResponse = await userAPI.getStats();
@@ -385,8 +379,8 @@ const Dashboard = () => {
           }
 
           const alertsResponse = await alertAPI.getNearbyAlerts(
-            28.6139, 
-            77.2090, 
+            28.6139,
+            77.2090,
             10000
           );
           if (alertsResponse.success) {
@@ -427,34 +421,47 @@ const Dashboard = () => {
 
   return (
     <DashboardContainer>
-      <DashboardHeader>
-        <h1>Tourist Safety Dashboard</h1>
-        <p>Monitor your safety and receive real-time alerts</p>
-      </DashboardHeader>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <DashboardHeader>
+          <h1>{t('dashboard_title')}</h1>
+          <p>{t('dashboard_subtitle')}</p>
+        </DashboardHeader>
+        <LanguageSelector>
+          <FaGlobe />
+          <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+        </LanguageSelector>
+      </div>
 
       <DashboardGrid>
         <MainContent>
           <WelcomeSection>
-            <h2>Welcome back, {user?.name}!</h2>
-            <p>Tourist ID: {user?.touristId}</p>
+            <h2>{t('welcome')}, {user?.name}!</h2>
+            <p>{t('tourist_id')}: {user?.touristId}</p>
             <ConnectionStatus $isConnected={isConnected}>
               <FaBell />
-              {isConnected ? 'Real-time alerts active' : 'Connecting...'}
+              {isConnected ? t('real_time_active') : t('connecting')}
             </ConnectionStatus>
           </WelcomeSection>
 
           <StatsDashboard />
-          
+
           <AlertSystem />
-          
-          <MapView 
-            alerts={nearbyAlerts} 
-            userLocation={userLocation} 
-            height="500px" 
+
+          <MapView
+            alerts={nearbyAlerts}
+            userLocation={userLocation}
+            height="500px"
           />
-          
+
           <AlertsSection>
-            <h3>Nearby Alerts & Updates</h3>
+            <h3>{t('nearby_alerts')}</h3>
             <AlertsList>
               {alerts.length > 0 ? (
                 alerts.slice(0, 5).map((alert, index) => (
@@ -479,20 +486,20 @@ const Dashboard = () => {
                   </AlertItem>
                 ))
               ) : (
-                <p>No alerts in your area. Stay safe!</p>
+                <p>{t('no_alerts')}</p>
               )}
             </AlertsList>
           </AlertsSection>
 
           {userLocation && (
             <LocationSection>
-              <h3>Your Location</h3>
+              <h3>{t('your_location')}</h3>
               <LocationInfo>
                 <FaLocationArrow />
                 <div>
-                  <p>Latitude: {userLocation.latitude.toFixed(6)}</p>
-                  <p>Longitude: {userLocation.longitude.toFixed(6)}</p>
-                  <small>Location tracking active</small>
+                  <p>{t('latitude')}: {userLocation.latitude.toFixed(6)}</p>
+                  <p>{t('longitude')}: {userLocation.longitude.toFixed(6)}</p>
+                  <small>{t('tracking_active')}</small>
                 </div>
               </LocationInfo>
             </LocationSection>
@@ -501,12 +508,12 @@ const Dashboard = () => {
 
         <Sidebar $isOpen={sidebarOpen}>
           <SidebarHeader>
-            <h3>Emergency Services</h3>
+            <h3>{t('emergency_services')}</h3>
             <SidebarToggle onClick={() => setSidebarOpen(!sidebarOpen)}>
               <FaBars />
             </SidebarToggle>
           </SidebarHeader>
-          
+
           <EmergencyContacts>
             {emergencyContacts.length > 0 ? (
               emergencyContacts.map((contact, index) => (
@@ -544,7 +551,7 @@ const Dashboard = () => {
               </div>
             )}
           </EmergencyContacts>
-          
+
           <SOSButton />
         </Sidebar>
       </DashboardGrid>

@@ -1,4 +1,4 @@
-import { DataTypes } from 'sequelize';
+import { DataTypes, Op } from 'sequelize';
 import bcrypt from 'bcryptjs';
 import { sequelize } from '../config/db.js';
 
@@ -129,36 +129,19 @@ const User = sequelize.define('User', {
     {
       fields: ['role', 'status'],
     },
+    // SQLite and Sequelize have limited support for partial indexes; rely on column-level
+    // unique constraints above and keep only simple indexes here for performance.
     {
       fields: ['email'],
-      unique: true,
-      where: {
-        email: {
-          [sequelize.Sequelize.Op.ne]: null,
-        },
-      },
     },
     {
       fields: ['phone'],
-      unique: true,
-      where: {
-        phone: {
-          [sequelize.Sequelize.Op.ne]: null,
-        },
-      },
     },
     {
       fields: ['passportId'],
-      unique: true,
     },
     {
       fields: ['touristId'],
-      unique: true,
-      where: {
-        touristId: {
-          [sequelize.Sequelize.Op.ne]: null,
-        },
-      },
     },
   ],
 });

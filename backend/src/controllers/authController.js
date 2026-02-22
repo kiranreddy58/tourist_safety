@@ -62,7 +62,7 @@ export const registerTourist = asyncHandler(async (req, res) => {
     nationality: nationality || null,
     dateOfBirth: dateOfBirth || null,
     gender: gender || null,
-    emergencyContact: emergencyContact ? JSON.stringify(emergencyContact) : null,
+    emergencyContact: emergencyContact || null,
     role: 'tourist',
     isVerified: true, // Auto-verify for now
   });

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import { 
-  FaMapMarkerAlt, 
-  FaLocationArrow, 
+import {
+  FaMapMarkerAlt,
+  FaLocationArrow,
   FaExclamationTriangle,
   FaShieldAlt,
   FaRoute,
@@ -21,6 +21,7 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
   const [mapCenter, setMapCenter] = useState({ lat: 28.6139, lng: 77.2090 }); // Default to Delhi
   const [zoom, setZoom] = useState(12);
   const [nearbyPlaces, setNearbyPlaces] = useState([]);
+  const [showHeatmap, setShowHeatmap] = useState(false);
   const mapRef = useRef(null);
 
   useEffect(() => {
@@ -41,7 +42,7 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
       };
       setCurrentLocation(location);
       setMapCenter({ lat: position.latitude, lng: position.longitude });
-      
+
       // Fetch nearby places
       fetchNearbyPlaces(position.latitude, position.longitude);
     } catch (error) {
@@ -84,12 +85,12 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
     const center = `${mapCenter.lat},${mapCenter.lng}`;
     const size = isFullscreen ? '1200x800' : '800x400';
     const markers = [];
-    
+
     // Add user location marker
     if (currentLocation) {
       markers.push(`color:blue|${currentLocation.latitude},${currentLocation.longitude}`);
     }
-    
+
     // Add alert markers
     alerts.forEach((alert, index) => {
       if (alert.location && alert.location.coordinates) {
@@ -98,9 +99,9 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
         markers.push(`color:${color}|${lat},${lng}`);
       }
     });
-    
+
     const markersParam = markers.length > 0 ? `&markers=${markers.join('&markers=')}` : '';
-    
+
     return `${baseUrl}?center=${center}&zoom=${zoom}&size=${size}&maptype=roadmap${markersParam}&key=YOUR_API_KEY`;
   };
 
@@ -112,8 +113,15 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
           Location & Safety Map
         </MapTitle>
         <MapControls>
-          <LocationButton onClick={getCurrentLocation}>
+          <LocationButton onClick={getCurrentLocation} title="Current Location">
             <FaLocationArrow />
+          </LocationButton>
+          <LocationButton
+            onClick={() => setShowHeatmap(!showHeatmap)}
+            style={{ background: showHeatmap ? '#ef4444' : 'rgba(255,255,255,0.2)' }}
+            title="Toggle Heatmap"
+          >
+            <FaRoute />
           </LocationButton>
           <FullscreenButton onClick={toggleFullscreen}>
             {isFullscreen ? <FaCompress /> : <FaExpand />}
@@ -122,13 +130,22 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
       </MapHeader>
 
       <MapContent ref={mapRef}>
+        {showHeatmap && (
+          <div style={{
+            position: 'absolute',
+            top: 0, left: 0, right: 0, bottom: 0,
+            background: 'radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.4) 0%, rgba(239, 68, 68, 0.1) 50%, transparent 100%)',
+            pointerEvents: 'none',
+            zIndex: 5
+          }} />
+        )}
         {/* Interactive Map Placeholder */}
         <InteractiveMap>
           <MapPlaceholder>
             <FaMapMarkerAlt />
             <p>Interactive Map View</p>
             <small>Real-time location tracking and alert visualization</small>
-            
+
             {currentLocation && (
               <LocationInfo>
                 <h4>Your Current Location</h4>
@@ -155,7 +172,7 @@ const MapView = ({ alerts = [], userLocation = null, height = '400px' }) => {
           {alerts.map((alert, index) => {
             if (!alert.location || !alert.location.coordinates) return null;
             const [lng, lat] = alert.location.coordinates;
-            
+
             return (
               <AlertMarker key={index} $lat={lat} $lng={lng} severity={alert.severity}>
                 <AlertIcon severity={alert.severity}>

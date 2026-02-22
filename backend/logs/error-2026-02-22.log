@@ -1,0 +1,205 @@
+{"level":"error","message":"Error connecting to SQLite database: SQLITE_ERROR: Cannot add a UNIQUE column","service":"tourist-safety-app","timestamp":"2026-02-22 16:34:28"}
+{"level":"error","message":"Error connecting to SQLite database: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed","service":"tourist-safety-app","timestamp":"2026-02-22 16:35:51"}
+{"level":"error","message":"Error connecting to SQLite database: Validation error","service":"tourist-safety-app","timestamp":"2026-02-22 16:36:32"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:31"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:31"}
+{"code":1,"context":{"sid":"zDlj0v4Ko6GhBk_MAAAF"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:51:58"}
+{"code":1,"context":{"sid":"E7xkVEGYXqC6JFehAAAH"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:02"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:02"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:02"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:02"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:02"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:03"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:03"}
+{"code":1,"context":{"sid":"nZUZRy3g_rYtMyTFAAAJ"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:05"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:05"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:05"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:06"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:06"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:06"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:06"}
+{"code":1,"context":{"sid":"uFgbtL42IJpjPGoRAAAL"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:24"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:29"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/location - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:29"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:29"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:29"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:29"}
+{"level":"error","message":"404 - Not Found - /api/v1/users/stats - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:52:29"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:31"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:31"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:31"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:31"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:31"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:31"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:32"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:32"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:32"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:32"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:32"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:32"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:33"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:33"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:33"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:33"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:33"}
+{"code":1,"context":{"sid":"umZ2UI3qEXSc3KrdAAAH"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:34"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:34"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:34"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:34"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:34"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"code":1,"context":{"sid":"eppVueNZoX23NqKHAAAL"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:35"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:36"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:36"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:36"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:36"}
+{"code":1,"context":{"sid":"xT1KzMhLYTndIZ8aAAAP"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:37"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:37"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:37"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:37"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:37"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:37"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:38"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:39"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:39"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:39"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:39"}
+{"code":1,"context":{"sid":"DX2aJJZLqquKyvr3AAAX"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:40"}
+{"code":1,"context":{"sid":"k5-_mJpcWzzoHdRdAAAZ"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:41"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:41"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:41"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:41"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:41"}
+{"code":1,"context":{"sid":"6IXxVOhDIsoWTbVpAAAb"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:41"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"code":1,"context":{"sid":"ZmY0-U_tN5doA5n-AAAd"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:46"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"code":1,"context":{"sid":"sPT_uHiVhPQUpd59AAAh"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:47"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:48"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:49"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:49"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:49"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:49"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:49"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:49"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:50"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:50"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:50"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:50"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:50"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:50"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:51"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:51"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:51"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:51"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"code":1,"context":{"sid":"wAuSyfda9Fb1BEXoAAAt"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:52"}
+{"level":"error","message":"401 - Not authorized, no token - /api/v1/users/stats - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:55:53"}
+{"code":1,"context":{"sid":"pY4Fs8JPmvtIpWCWAAAB"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:41"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:45"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:45"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:45"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:45"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:46"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:46"}
+{"code":1,"context":{"sid":"W_rZDwUdY31J0R1DAAAF"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:48"}
+{"code":1,"context":{"sid":"fxeS3ovwxiHfLI6JAAAH"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:49"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:49"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:49"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:49"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - /api/v1/alerts/nearby/17.921922269839406/83.42706587834404?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:49"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:49"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:50"}
+{"code":1,"context":{"sid":"L4wdjLUJykBKNvTxAAAJ"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:56:58"}
+{"code":1,"context":{"sid":"UeIp98CQAdOb1JpGAAAB"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:58:17"}
+{"code":1,"context":{"sid":"ei0SD8Cwr6O5uTuXAAAD"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:03"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"code":1,"context":{"sid":"3oY3LzDW6etUBAqDAAAF"},"level":"error","message":"Session ID unknown","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"400 - Please provide latitude and longitude - /api/v1/users/location - PUT - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - /api/v1/alerts/nearby/17.92190517254431/83.42707595679524?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:04"}
+{"level":"error","message":"404 - Not Found - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - /api/v1/alerts/nearby/28.6139/77.209?radius=10000 - GET - ::1","service":"tourist-safety-app","timestamp":"2026-02-22 16:59:05"}

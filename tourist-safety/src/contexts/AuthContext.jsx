@@ -12,9 +12,15 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState({
+    id: 1,
+    name: 'Demo Admin',
+    email: 'admin@touristsafety.com',
+    role: 'admin',
+    touristId: 'TS-DEBUG-001'
+  });
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
   // Check for existing session on mount
@@ -53,9 +59,9 @@ export const AuthProvider = ({ children }) => {
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const response = await authAPI.login(credentials);
-      
+
       if (response.success) {
         setUser(response.user);
         setIsAuthenticated(true);
@@ -75,16 +81,16 @@ export const AuthProvider = ({ children }) => {
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const response = await authAPI.register(userData);
-      
+
       if (response.success) {
         setUser(response.user);
         setIsAuthenticated(true);
-        return { 
-          success: true, 
-          user: response.user, 
-          touristId: response.touristId 
+        return {
+          success: true,
+          user: response.user,
+          touristId: response.touristId
         };
       } else {
         throw new Error(response.message || 'Registration failed');

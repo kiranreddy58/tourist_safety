@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
-import { FaExclamationTriangle, FaSpinner, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaExclamationTriangle, FaSpinner, FaMapMarkerAlt, FaTimes } from 'react-icons/fa';
 import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { emergencyAPI, geolocationAPI } from '../services/api';
 
 const pulse = keyframes`
@@ -167,8 +168,10 @@ const Countdown = styled.div`
 const SOSButton = ({ size = 'large', className }) => {
   const { user } = useAuth();
   const { sendSOSAlert } = useSocket();
-  const [isPressed, setIsPressed] = useState(false);
-  const [countdown, setCountdown] = useState(null);
+  const { t } = useLanguage();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [emergencyTriggered, setEmergencyTriggered] = useState(false);
+  const [countdown, setCountdown] = useState(5);
   const [isLoading, setIsLoading] = useState(false);
   const [location, setLocation] = useState(null);
   const [locationError, setLocationError] = useState(null);
@@ -192,31 +195,14 @@ const SOSButton = ({ size = 'large', className }) => {
     getCurrentLocation();
   }, []);
 
-  const handlePress = () => {
-    if (!location) {
-      alert('Location not available. Please enable location services.');
-      return;
-    }
-
-    setIsPressed(true);
+  const handleSOSClick = () => {
+    setIsModalOpen(true);
     setCountdown(5);
-    
-    // Start countdown
-    const timer = setInterval(() => {
-      setCountdown(prev => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          triggerSOS();
-          return null;
-        }
-        return prev - 1;
-      });
-    }, 1000);
   };
 
   const triggerSOS = async () => {
     setIsLoading(true);
-    
+
     try {
       const sosData = {
         userId: user?.id,
@@ -232,24 +218,23 @@ const SOSButton = ({ size = 'large', className }) => {
 
       // Send via API
       await emergencyAPI.createSOSAlert(sosData);
-      
+
       // Send via Socket for real-time
       sendSOSAlert(sosData);
-      
-      alert('SOS Alert Sent Successfully! Emergency services have been notified.');
-      
+
+      setEmergencyTriggered(true);
+
     } catch (error) {
       console.error('SOS Error:', error);
       alert('Failed to send SOS alert. Please try again or call emergency services directly.');
     } finally {
       setIsLoading(false);
-      setIsPressed(false);
     }
-    setEmergencyTriggered(false);
   };
 
   const handleCancel = () => {
     setIsModalOpen(false);
+    setEmergencyTriggered(false);
   };
 
   return (
@@ -257,6 +242,7 @@ const SOSButton = ({ size = 'large', className }) => {
       <SOSButtonContainer>
         <SOSButtonElement onClick={handleSOSClick}>
           <FaExclamationTriangle size={24} />
+          <span style={{ fontSize: '10px', display: 'block', position: 'absolute', bottom: '10px' }}>{t('sos_trigger')}</span>
         </SOSButtonElement>
       </SOSButtonContainer>
 
@@ -266,46 +252,42 @@ const SOSButton = ({ size = 'large', className }) => {
             <CloseButton onClick={handleCancel}>
               <FaTimes />
             </CloseButton>
-            
+
             <ModalTitle>
               <FaExclamationTriangle />
-              {emergencyTriggered ? 'Help is on the way!' : 'Emergency Alert'}
+              {emergencyTriggered ? t('sos_dispatched') : t('sos_modal_title')}
             </ModalTitle>
-            
+
             {!emergencyTriggered ? (
               <>
                 <ModalMessage>
-                  You are about to send an emergency alert. Authorities will be notified of your location.
-                  This action cannot be undone.
+                  {t('sos_modal_msg')}
                 </ModalMessage>
                 <Countdown>{countdown}</Countdown>
                 <ModalActions>
-                  <Button 
-                    className="secondary" 
+                  <Button
+                    className="secondary"
                     onClick={handleCancel}
-                    disabled={emergencyTriggered}
                   >
-                    Cancel
+                    {t('sos_cancel')}
                   </Button>
-                  <Button 
-                    className="danger" 
-                    onClick={triggerEmergency}
-                    disabled={emergencyTriggered}
+                  <Button
+                    className="danger"
+                    onClick={triggerSOS}
                   >
                     <FaExclamationTriangle />
-                    Call for Help
+                    {t('sos_call_help')}
                   </Button>
                 </ModalActions>
               </>
             ) : (
               <>
                 <ModalMessage>
-                  Help has been dispatched to your location. Please stay where you are and remain calm. 
-                  Emergency services will reach you as soon as possible.
+                  {t('sos_dispatched_msg')}
                 </ModalMessage>
                 <ModalActions>
-                  <Button 
-                    className="secondary" 
+                  <Button
+                    className="secondary"
                     onClick={handleCancel}
                   >
                     Close

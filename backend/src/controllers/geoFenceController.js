@@ -1,76 +1,41 @@
 import asyncHandler from 'express-async-handler';
 import GeoFence from '../models/GeoFence.js';
+import User from '../models/User.js';
 import logger from '../utils/logger.js';
+import { sequelize } from '../config/db.js';
 
 // @desc    Get all geofences
 // @route   GET /api/v1/geofences
 // @access  Private/Admin
 export const getGeoFences = asyncHandler(async (req, res) => {
-  // Copy req.query
-  const reqQuery = { ...req.query };
+  const { fenceType, isActive, page = 1, limit = 25 } = req.query;
 
-  // Fields to exclude
-  const removeFields = ['select', 'sort', 'page', 'limit'];
+  const where = {};
+  if (fenceType) where.fenceType = fenceType;
+  if (isActive !== undefined) where.isActive = isActive === 'true';
 
-  // Loop over removeFields and delete them from reqQuery
-  removeFields.forEach(param => delete reqQuery[param]);
+  const offset = (page - 1) * limit;
 
-  // Create query string
-  let queryStr = JSON.stringify(reqQuery);
-
-  // Create operators ($gt, $gte, etc)
-  queryStr = queryStr.replace(/\b(gt|gte|lt|lte|in)\b/g, match => `$${match}`);
-
-  // Finding resource
-  let query = GeoFence.find(JSON.parse(queryStr));
-
-  // Select Fields
-  if (req.query.select) {
-    const fields = req.query.select.split(',').join(' ');
-    query = query.select(fields);
-  }
-
-  // Sort
-  if (req.query.sort) {
-    const sortBy = req.query.sort.split(',').join(' ');
-    query = query.sort(sortBy);
-  } else {
-    query = query.sort('-createdAt');
-  }
-
-  // Pagination
-  const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 25;
-  const startIndex = (page - 1) * limit;
-  const endIndex = page * limit;
-  const total = await GeoFence.countDocuments(JSON.parse(queryStr));
-
-  query = query.skip(startIndex).limit(limit);
-
-  // Executing query
-  const geofences = await query;
-
-  // Pagination result
-  const pagination = {};
-
-  if (endIndex < total) {
-    pagination.next = {
-      page: page + 1,
-      limit,
-    };
-  }
-
-  if (startIndex > 0) {
-    pagination.prev = {
-      page: page - 1,
-      limit,
-    };
-  }
+  const { count, rows: geofences } = await GeoFence.findAndCountAll({
+    where,
+    include: [
+      { model: User, as: 'createdBy', attributes: ['id', 'name'] },
+      { model: User, as: 'updatedBy', attributes: ['id', 'name'] }
+    ],
+    order: [['createdAt', 'DESC']],
+    limit: parseInt(limit),
+    offset: parseInt(offset)
+  });
 
   res.status(200).json({
     success: true,
     count: geofences.length,
-    pagination,
+    total: count,
+    pagination: {
+      page: parseInt(page),
+      limit: parseInt(limit),
+      totalPages: Math.ceil(count / limit)
+    },
     data: geofences,
   });
 });
@@ -79,7 +44,12 @@ export const getGeoFences = asyncHandler(async (req, res) => {
 // @route   GET /api/v1/geofences/:id
 // @access  Private
 export const getGeoFence = asyncHandler(async (req, res) => {
-  const geofence = await GeoFence.findById(req.params.id);
+  const geofence = await GeoFence.findByPk(req.params.id, {
+    include: [
+      { model: User, as: 'createdBy', attributes: ['id', 'name'] },
+      { model: User, as: 'updatedBy', attributes: ['id', 'name'] }
+    ]
+  });
 
   if (!geofence) {
     res.status(404);
@@ -94,16 +64,26 @@ export const getGeoFence = asyncHandler(async (req, res) => {
 
 // @desc    Create new geofence
 // @route   POST /api/v1/geofences
-// @access  Private/Admin
+// @access  Private/Admin/Authority
 export const createGeoFence = asyncHandler(async (req, res) => {
-  // Add user to req.body
-  req.body.createdBy = req.user.id;
+  const { name, description, geometry, fenceType, sensitivityLevel, isActive, metadata } = req.body;
+  const createdById = req.user.id;
 
-  const geofence = await GeoFence.create(req.body);
+  const geofence = await GeoFence.create({
+    name,
+    description,
+    geometry,
+    fenceType,
+    sensitivityLevel: sensitivityLevel || 'low',
+    isActive: isActive !== undefined ? isActive : true,
+    metadata: metadata || {},
+    createdById
+  });
 
   // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').emit('geofence_created', geofence);
+  const io = req.app.get('io');
+  if (io) {
+    io.emit('geofence_created', geofence);
   }
 
   res.status(201).json({
@@ -114,27 +94,25 @@ export const createGeoFence = asyncHandler(async (req, res) => {
 
 // @desc    Update geofence
 // @route   PUT /api/v1/geofences/:id
-// @access  Private/Admin
+// @access  Private/Admin/Authority
 export const updateGeoFence = asyncHandler(async (req, res) => {
-  let geofence = await GeoFence.findById(req.params.id);
+  const geofence = await GeoFence.findByPk(req.params.id);
 
   if (!geofence) {
     res.status(404);
     throw new Error('Geofence not found');
   }
 
-  // Add updatedBy
-  req.body.updatedBy = req.user.id;
-
   // Update geofence
-  geofence = await GeoFence.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
-    runValidators: true,
+  await geofence.update({
+    ...req.body,
+    updatedById: req.user.id
   });
 
   // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').emit('geofence_updated', geofence);
+  const io = req.app.get('io');
+  if (io) {
+    io.emit('geofence_updated', geofence);
   }
 
   res.status(200).json({
@@ -147,18 +125,19 @@ export const updateGeoFence = asyncHandler(async (req, res) => {
 // @route   DELETE /api/v1/geofences/:id
 // @access  Private/Admin
 export const deleteGeoFence = asyncHandler(async (req, res) => {
-  const geofence = await GeoFence.findById(req.params.id);
+  const geofence = await GeoFence.findByPk(req.params.id);
 
   if (!geofence) {
     res.status(404);
     throw new Error('Geofence not found');
   }
 
-  await geofence.remove();
+  await geofence.destroy();
 
   // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').emit('geofence_deleted', { _id: req.params.id });
+  const io = req.app.get('io');
+  if (io) {
+    io.emit('geofence_deleted', { id: req.params.id });
   }
 
   res.status(200).json({
@@ -188,10 +167,18 @@ export const getGeoFencesContainingPoint = asyncHandler(async (req, res) => {
 
   const geofences = await GeoFence.findContaining([longitude, latitude]);
 
+  // Alert logic: If user enters a high-risk zone, trigger alert
+  const alertZones = geofences.filter(gf => ['high', 'critical'].includes(gf.sensitivityLevel));
+  if (alertZones.length > 0) {
+    logger.warn(`User ${req.user.id} entered sensitive geo-fence zones:`, alertZones.map(z => z.name));
+    // In a real app, trigger push notification or incident here
+  }
+
   res.status(200).json({
     success: true,
     count: geofences.length,
     data: geofences,
+    alerts: alertZones
   });
 });
 
@@ -215,10 +202,7 @@ export const getNearbyGeoFences = asyncHandler(async (req, res) => {
     throw new Error('Invalid parameters provided');
   }
 
-  const geofences = await GeoFence.findNearby(
-    [longitude, latitude],
-    maxDistance
-  );
+  const geofences = await GeoFence.findNearby([longitude, latitude], maxDistance);
 
   res.status(200).json({
     success: true,
@@ -234,14 +218,12 @@ export const getGeoFencesByType = asyncHandler(async (req, res) => {
   const { type } = req.params;
   const { active } = req.query;
 
-  const query = { fenceType: type };
-  
-  // Filter by active status if provided
+  const where = { fenceType: type };
   if (active !== undefined) {
-    query.isActive = active === 'true';
+    where.isActive = active === 'true';
   }
 
-  const geofences = await GeoFence.find(query);
+  const geofences = await GeoFence.findAll({ where });
 
   res.status(200).json({
     success: true,
@@ -252,9 +234,9 @@ export const getGeoFencesByType = asyncHandler(async (req, res) => {
 
 // @desc    Toggle geofence active status
 // @route   PUT /api/v1/geofences/:id/toggle-active
-// @access  Private/Admin
+// @access  Private/Admin/Authority
 export const toggleGeoFenceActive = asyncHandler(async (req, res) => {
-  const geofence = await GeoFence.findById(req.params.id);
+  const geofence = await GeoFence.findByPk(req.params.id);
 
   if (!geofence) {
     res.status(404);
@@ -263,13 +245,14 @@ export const toggleGeoFenceActive = asyncHandler(async (req, res) => {
 
   // Toggle active status
   geofence.isActive = !geofence.isActive;
-  geofence.updatedBy = req.user.id;
-  
+  geofence.updatedById = req.user.id;
+
   await geofence.save();
 
   // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').emit('geofence_updated', geofence);
+  const io = req.app.get('io');
+  if (io) {
+    io.emit('geofence_updated', geofence);
   }
 
   res.status(200).json({
@@ -280,40 +263,23 @@ export const toggleGeoFenceActive = asyncHandler(async (req, res) => {
 
 // @desc    Get geofence statistics
 // @route   GET /api/v1/geofences/stats
-// @access  Private/Admin
+// @access  Private/Admin/Authority
 export const getGeoFenceStats = asyncHandler(async (req, res) => {
-  const stats = await GeoFence.aggregate([
-    {
-      $group: {
-        _id: '$fenceType',
-        count: { $sum: 1 },
-        active: {
-          $sum: {
-            $cond: [{ $eq: ['$isActive', true] }, 1, 0],
-          },
-        },
-      },
-    },
-    {
-      $project: {
-        fenceType: '$_id',
-        count: 1,
-        active: 1,
-        inactive: { $subtract: ['$count', '$active'] },
-      },
-    },
-  ]);
+  const total = await GeoFence.count();
+  const activeCount = await GeoFence.count({ where: { isActive: true } });
 
-  const total = await GeoFence.countDocuments();
-  const active = await GeoFence.countDocuments({ isActive: true });
+  const byType = await GeoFence.findAll({
+    attributes: ['fenceType', [sequelize.fn('COUNT', sequelize.col('id')), 'count']],
+    group: ['fenceType']
+  });
 
   res.status(200).json({
     success: true,
     data: {
       total,
-      active,
-      inactive: total - active,
-      byType: stats,
+      active: activeCount,
+      inactive: total - activeCount,
+      byType,
     },
   });
 });

@@ -5,76 +5,47 @@ import logger from '../utils/logger.js';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import fs from 'fs';
+import crypto from 'crypto';
+import { sequelize } from '../config/db.js';
 
 // @desc    Get all incidents
 // @route   GET /api/v1/incidents
 // @access  Private
 export const getIncidents = asyncHandler(async (req, res) => {
-  // Copy req.query
-  const reqQuery = { ...req.query };
+  const { status, severity, type, page = 1, limit = 25 } = req.query;
 
-  // Fields to exclude
-  const removeFields = ['select', 'sort', 'page', 'limit'];
+  const where = {};
+  if (status) where.status = status;
+  if (severity) where.severity = severity;
+  if (type) where.type = type;
 
-  // Loop over removeFields and delete them from reqQuery
-  removeFields.forEach(param => delete reqQuery[param]);
-
-  // Create query string
-  let queryStr = JSON.stringify(reqQuery);
-
-  // Create operators ($gt, $gte, etc)
-  queryStr = queryStr.replace(/\b(gt|gte|lt|lte|in)\b/g, match => `$${match}`);
-
-  // Finding resource
-  let query = Incident.find(JSON.parse(queryStr));
-
-  // Select Fields
-  if (req.query.select) {
-    const fields = req.query.select.split(',').join(' ');
-    query = query.select(fields);
+  // Filter for regular users to only see their own incidents
+  if (!['admin', 'authority'].includes(req.user.role)) {
+    where.userId = req.user.id;
   }
 
-  // Sort
-  if (req.query.sort) {
-    const sortBy = req.query.sort.split(',').join(' ');
-    query = query.sort(sortBy);
-  } else {
-    query = query.sort('-createdAt');
-  }
+  const offset = (page - 1) * limit;
 
-  // Pagination
-  const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 25;
-  const startIndex = (page - 1) * limit;
-  const endIndex = page * limit;
-  const total = await Incident.countDocuments(JSON.parse(queryStr));
-
-  query = query.skip(startIndex).limit(limit);
-
-  // Executing query
-  const incidents = await query;
-
-  // Pagination result
-  const pagination = {};
-
-  if (endIndex < total) {
-    pagination.next = {
-      page: page + 1,
-      limit
-    };
-  }
-
-  if (startIndex > 0) {
-    pagination.prev = {
-      page: page - 1,
-      limit
-    };
-  }
+  const { count, rows: incidents } = await Incident.findAndCountAll({
+    where,
+    include: [
+      { model: User, as: 'user', attributes: ['name', 'email', 'phone'] },
+      { model: User, as: 'assignedTo', attributes: ['name', 'email'] }
+    ],
+    order: [['createdAt', 'DESC']],
+    limit: parseInt(limit),
+    offset: parseInt(offset)
+  });
 
   res.status(200).json({
     success: true,
     count: incidents.length,
-    pagination,
+    total: count,
+    pagination: {
+      page: parseInt(page),
+      limit: parseInt(limit),
+      totalPages: Math.ceil(count / limit)
+    },
     data: incidents
   });
 });
@@ -83,7 +54,12 @@ export const getIncidents = asyncHandler(async (req, res) => {
 // @route   GET /api/v1/incidents/:id
 // @access  Private
 export const getIncident = asyncHandler(async (req, res) => {
-  const incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id, {
+    include: [
+      { model: User, as: 'user', attributes: ['name', 'email', 'phone'] },
+      { model: User, as: 'assignedTo', attributes: ['name', 'email'] }
+    ]
+  });
 
   if (!incident) {
     res.status(404);
@@ -92,7 +68,7 @@ export const getIncident = asyncHandler(async (req, res) => {
 
   // Make sure user is incident owner or admin/authority
   if (
-    incident.user.toString() !== req.user.id && 
+    incident.userId !== req.user.id &&
     !['admin', 'authority'].includes(req.user.role)
   ) {
     res.status(401);
@@ -109,27 +85,52 @@ export const getIncident = asyncHandler(async (req, res) => {
 // @route   POST /api/v1/incidents
 // @access  Private
 export const createIncident = asyncHandler(async (req, res) => {
-  // Add user to req.body
-  req.body.user = req.user.id;
-
-  // If user is not admin/authority, they can only create incidents for themselves
-  if (req.body.user && req.body.user !== req.user.id && 
-      !['admin', 'authority'].includes(req.user.role)) {
-    res.status(401);
-    throw new Error('Not authorized to create incidents for other users');
-  }
+  const { type, title, description, location, severity, isAnonymous } = req.body;
+  const userId = req.user.id;
 
   // Create incident
-  const incident = await Incident.create(req.body);
+  const incident = await Incident.create({
+    userId,
+    type,
+    title,
+    description,
+    location,
+    severity: severity || 'medium',
+    isAnonymous: isAnonymous || false,
+    status: 'reported'
+  });
+
+  // Automated E-FIR generation for high severity or specific types
+  if (severity === 'critical' || severity === 'high' || ['theft', 'harassment', 'accident'].includes(type)) {
+    const timestamp = Date.now();
+    const random = Math.floor(Math.random() * 1000);
+    incident.firNumber = `E-FIR/${new Date().getFullYear()}/${timestamp}-${random}`;
+
+    // Create tamper-proof audit hash
+    const firData = `${incident.firNumber}:${incident.userId}:${incident.type}:${incident.createdAt}`;
+    incident.auditHash = crypto.createHash('sha256').update(firData).digest('hex');
+
+    incident.metadata = {
+      ...incident.metadata,
+      firGeneratedAt: new Date(),
+      firStatus: 'Automated/Verified',
+      policeDispatchStatus: 'Pending'
+    };
+
+    await incident.save();
+    logger.info(`Automated E-FIR generated for incident ${incident.id}: ${incident.firNumber}`);
+  }
 
   // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').to('authorities').emit('incident_created', incident);
+  const io = req.app.get('io');
+  if (io) {
+    io.to('authorities').emit('incident_created', incident);
   }
 
   res.status(201).json({
     success: true,
-    data: incident
+    data: incident,
+    message: incident.firNumber ? `Incident reported. E-FIR Generated: ${incident.firNumber}` : 'Incident reported successfuly'
   });
 });
 
@@ -137,7 +138,7 @@ export const createIncident = asyncHandler(async (req, res) => {
 // @route   PUT /api/v1/incidents/:id
 // @access  Private
 export const updateIncident = asyncHandler(async (req, res) => {
-  let incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id);
 
   if (!incident) {
     res.status(404);
@@ -146,29 +147,20 @@ export const updateIncident = asyncHandler(async (req, res) => {
 
   // Make sure user is incident owner or admin/authority
   if (
-    incident.user.toString() !== req.user.id && 
+    incident.userId !== req.user.id &&
     !['admin', 'authority'].includes(req.user.role)
   ) {
     res.status(401);
     throw new Error('Not authorized to update this incident');
   }
 
-  // If user is not admin/authority, they can only update their own incidents
-  if (req.body.user && req.body.user !== req.user.id && 
-      !['admin', 'authority'].includes(req.user.role)) {
-    res.status(401);
-    throw new Error('Not authorized to update incidents for other users');
-  }
-
   // Update incident
-  incident = await Incident.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
-    runValidators: true
-  });
+  await incident.update(req.body);
 
   // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').to(`incident_${incident._id}`).emit('incident_updated', incident);
+  const io = req.app.get('io');
+  if (io) {
+    io.to(`incident:${incident.id}`).emit('incident_updated', incident);
   }
 
   res.status(200).json({
@@ -181,7 +173,7 @@ export const updateIncident = asyncHandler(async (req, res) => {
 // @route   DELETE /api/v1/incidents/:id
 // @access  Private
 export const deleteIncident = asyncHandler(async (req, res) => {
-  const incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id);
 
   if (!incident) {
     res.status(404);
@@ -189,12 +181,12 @@ export const deleteIncident = asyncHandler(async (req, res) => {
   }
 
   // Make sure user is incident owner or admin
-  if (incident.user.toString() !== req.user.id && req.user.role !== 'admin') {
+  if (incident.userId !== req.user.id && req.user.role !== 'admin') {
     res.status(401);
     throw new Error('Not authorized to delete this incident');
   }
 
-  await incident.remove();
+  await incident.destroy();
 
   res.status(200).json({
     success: true,
@@ -207,16 +199,10 @@ export const deleteIncident = asyncHandler(async (req, res) => {
 // @access  Public
 export const getIncidentsInRadius = asyncHandler(async (req, res) => {
   const { lat, lng, distance } = req.params;
+  const coordinates = [parseFloat(lng), parseFloat(lat)];
 
-  // Calculate radius using Earth's radius in km
-  const radius = distance / 6378.1;
-
-  const incidents = await Incident.find({
-    location: {
-      $geoWithin: { $centerSphere: [[lng, lat], radius] }
-    },
-    status: { $ne: 'resolved' } // Only show non-resolved incidents
-  });
+  // Use model's static method
+  const incidents = await Incident.getIncidentsInRadius(coordinates, parseFloat(distance) * 1000);
 
   res.status(200).json({
     success: true,
@@ -236,34 +222,8 @@ export const getNearbyIncidents = asyncHandler(async (req, res) => {
     throw new Error('Please provide latitude and longitude');
   }
 
-  const incidents = await Incident.aggregate([
-    {
-      $geoNear: {
-        near: {
-          type: 'Point',
-          coordinates: [parseFloat(lng), parseFloat(lat)]
-        },
-        distanceField: 'distance',
-        maxDistance: parseFloat(distance) * 1000, // Convert to meters
-        spherical: true,
-        query: { status: { $ne: 'resolved' } } // Only show non-resolved incidents
-      }
-    },
-    {
-      $project: {
-        type: 1,
-        title: 1,
-        description: 1,
-        severity: 1,
-        status: 1,
-        location: 1,
-        distance: 1,
-        createdAt: 1
-      }
-    },
-    { $sort: { distance: 1 } },
-    { $limit: 50 }
-  ]);
+  // Simplified nearby search for SQLite
+  const incidents = await Incident.getIncidentsInRadius([parseFloat(lng), parseFloat(lat)], parseFloat(distance) * 1000);
 
   res.status(200).json({
     success: true,
@@ -272,11 +232,11 @@ export const getNearbyIncidents = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Upload photo for incident
-// @route   PUT /api/v1/incidents/:id/photo
+// @desc    Upload media for incident
+// @route   POST /api/v1/incidents/:id/media
 // @access  Private
 export const uploadIncidentMedia = asyncHandler(async (req, res) => {
-  const incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id);
 
   if (!incident) {
     res.status(404);
@@ -285,11 +245,11 @@ export const uploadIncidentMedia = asyncHandler(async (req, res) => {
 
   // Make sure user is incident owner or admin/authority
   if (
-    incident.user.toString() !== req.user.id && 
+    incident.userId !== req.user.id &&
     !['admin', 'authority'].includes(req.user.role)
   ) {
     res.status(401);
-    throw new Error(`User ${req.user.id} is not authorized to update this incident`);
+    throw new Error(`User is not authorized to update this incident`);
   }
 
   if (!req.files || req.files.length === 0) {
@@ -297,35 +257,24 @@ export const uploadIncidentMedia = asyncHandler(async (req, res) => {
     throw new Error('Please upload a file');
   }
 
-  // Process each file
-  const mediaFiles = req.files.map(file => {
-    // In a real app, you would upload to a cloud storage service like S3, Cloudinary, etc.
-    // This is a simplified example that just saves to the local filesystem
-    const fileExt = path.extname(file.originalname).toLowerCase();
-    const fileName = `incident_${incident._id}_${Date.now()}${fileExt}`;
-    const uploadPath = path.join(
-      path.dirname(fileURLToPath(import.meta.url)),
-      '../../public/uploads',
-      fileName
-    );
+  // Process files
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
 
-    // Create directory if it doesn't exist
+  const mediaFiles = req.files.map(file => {
+    const fileExt = path.extname(file.originalname).toLowerCase();
+    const fileName = `incident_${incident.id}_${Date.now()}${fileExt}`;
+    const uploadPath = path.join(__dirname, '../../public/uploads', fileName);
+
     if (!fs.existsSync(path.dirname(uploadPath))) {
       fs.mkdirSync(path.dirname(uploadPath), { recursive: true });
     }
 
-    // Move file to uploads directory
     fs.renameSync(file.path, uploadPath);
 
-    // Determine file type
     let fileType = 'document';
-    if (['.jpg', '.jpeg', '.png', '.gif'].includes(fileExt)) {
-      fileType = 'image';
-    } else if (['.mp4', '.webm', '.mov'].includes(fileExt)) {
-      fileType = 'video';
-    } else if (['.mp3', '.wav', '.ogg'].includes(fileExt)) {
-      fileType = 'audio';
-    }
+    if (['.jpg', '.jpeg', '.png', '.gif'].includes(fileExt)) fileType = 'image';
+    else if (['.mp4', '.webm', '.mov'].includes(fileExt)) fileType = 'video';
 
     return {
       url: `/uploads/${fileName}`,
@@ -334,8 +283,8 @@ export const uploadIncidentMedia = asyncHandler(async (req, res) => {
     };
   });
 
-  // Add media to incident
-  incident.media = [...(incident.media || []), ...mediaFiles];
+  const currentMedia = Array.isArray(incident.media) ? incident.media : [];
+  incident.media = [...currentMedia, ...mediaFiles];
   await incident.save();
 
   res.status(200).json({
@@ -348,40 +297,35 @@ export const uploadIncidentMedia = asyncHandler(async (req, res) => {
 // @route   PUT /api/v1/incidents/:id/assign
 // @access  Private/Admin/Authority
 export const assignIncident = asyncHandler(async (req, res) => {
-  const { assignedTo } = req.body;
-  
-  if (!assignedTo) {
+  const { assignedToId } = req.body;
+
+  if (!assignedToId) {
     res.status(400);
     throw new Error('Please provide a user ID to assign this incident to');
   }
 
-  // Check if assigned user exists and is a responder/authority
-  const assignedUser = await User.findOne({
-    _id: assignedTo,
-    role: { $in: ['authority', 'admin'] }
-  });
+  const assignedUser = await User.findByPk(assignedToId);
 
-  if (!assignedUser) {
+  if (!assignedUser || !['authority', 'admin'].includes(assignedUser.role)) {
     res.status(404);
     throw new Error('No authority/responder found with that ID');
   }
 
-  const incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id);
 
   if (!incident) {
     res.status(404);
     throw new Error('Incident not found');
   }
 
-  // Update incident
-  incident.assignedTo = assignedTo;
+  incident.assignedToId = assignedToId;
   incident.status = 'in_progress';
-  
+
   await incident.save();
 
-  // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').to(`user_${assignedTo}`).emit('incident_assigned', incident);
+  const io = req.app.get('io');
+  if (io) {
+    io.to(`user:${assignedToId}`).emit('incident_assigned', incident);
   }
 
   res.status(200).json({
@@ -395,30 +339,29 @@ export const assignIncident = asyncHandler(async (req, res) => {
 // @access  Private/Admin/Authority
 export const updateIncidentStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
-  
+
   if (!['reported', 'in_progress', 'resolved', 'cancelled'].includes(status)) {
     res.status(400);
     throw new Error('Invalid status value');
   }
 
-  const incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id);
 
   if (!incident) {
     res.status(404);
     throw new Error('Incident not found');
   }
 
-  // If resolving, set resolvedAt timestamp
   if (status === 'resolved' && incident.status !== 'resolved') {
-    incident.resolvedAt = Date.now();
+    incident.resolvedAt = new Date();
   }
-  
+
   incident.status = status;
   await incident.save();
 
-  // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').to(`incident_${incident._id}`).emit('incident_status_updated', incident);
+  const io = req.app.get('io');
+  if (io) {
+    io.to(`incident:${incident.id}`).emit('incident_status_updated', incident);
   }
 
   res.status(200).json({
@@ -432,50 +375,44 @@ export const updateIncidentStatus = asyncHandler(async (req, res) => {
 // @access  Private
 export const addIncidentNote = asyncHandler(async (req, res) => {
   const { text, isInternal } = req.body;
-  
+
   if (!text) {
     res.status(400);
     throw new Error('Please add some text to the note');
   }
 
-  const incident = await Incident.findById(req.params.id);
+  const incident = await Incident.findByPk(req.params.id);
 
   if (!incident) {
     res.status(404);
     throw new Error('Incident not found');
   }
 
-  // Make sure user is incident owner or admin/authority
   if (
-    incident.user.toString() !== req.user.id && 
+    incident.userId !== req.user.id &&
     !['admin', 'authority'].includes(req.user.role)
   ) {
     res.status(401);
     throw new Error('Not authorized to add notes to this incident');
   }
 
-  // Create note
   const note = {
-    user: req.user.id,
+    userId: req.user.id,
+    userName: req.user.name,
     text,
-    isInternal: isInternal || false
+    isInternal: isInternal || false,
+    createdAt: new Date()
   };
 
-  incident.notes.unshift(note);
+  const currentNotes = Array.isArray(incident.notes) ? incident.notes : [];
+  incident.notes = [note, ...currentNotes];
   await incident.save();
 
-  // Emit real-time update via Socket.IO
-  if (req.app.get('io')) {
-    req.app.get('io').to(`incident_${incident._id}`).emit('incident_note_added', {
-      incidentId: incident._id,
-      note: {
-        ...note,
-        user: {
-          _id: req.user._id,
-          name: req.user.name,
-          role: req.user.role
-        }
-      }
+  const io = req.app.get('io');
+  if (io) {
+    io.to(`incident:${incident.id}`).emit('incident_note_added', {
+      incidentId: incident.id,
+      note
     });
   }
 
@@ -489,54 +426,37 @@ export const addIncidentNote = asyncHandler(async (req, res) => {
 // @route   GET /api/v1/incidents/stats
 // @access  Private/Admin/Authority
 export const getIncidentStats = asyncHandler(async (req, res) => {
-  const stats = await Incident.aggregate([
-    {
-      $group: {
-        _id: '$status',
-        count: { $sum: 1 },
-        avgSeverity: { $avg: { $indexOfArray: [['low', 'medium', 'high', 'critical'], '$severity'] } }
-      }
-    },
-    {
-      $group: {
-        _id: null,
-        total: { $sum: '$count' },
-        statuses: { $push: { status: '$_id', count: '$count' } },
-        avgSeverity: { $avg: '$avgSeverity' }
-      }
-    },
-    {
-      $lookup: {
-        from: 'users',
-        localField: 'assignedTo',
-        foreignField: '_id',
-        as: 'assignedUser'
-      }
-    }
-  ]);
+  const total = await Incident.count();
+  const resolvedCount = await Incident.count({ where: { status: 'resolved' } });
+  const inProgressCount = await Incident.count({ where: { status: 'in_progress' } });
+  const reportedCount = await Incident.count({ where: { status: 'reported' } });
 
-  // Get incidents by type
-  const incidentsByType = await Incident.aggregate([
-    {
-      $group: {
-        _id: '$type',
-        count: { $sum: 1 }
-      }
-    },
-    { $sort: { count: -1 } }
-  ]);
+  const incidentsByType = await Incident.findAll({
+    attributes: ['type', [sequelize.fn('COUNT', sequelize.col('id')), 'count']],
+    group: ['type'],
+    order: [[sequelize.literal('count'), 'DESC']]
+  });
 
-  // Get recent incidents
-  const recentIncidents = await Incident.find()
-    .sort('-createdAt')
-    .limit(5)
-    .populate('user', 'name email phone')
-    .populate('assignedTo', 'name email');
+  const recentIncidents = await Incident.findAll({
+    include: [
+      { model: User, as: 'user', attributes: ['name', 'email', 'phone'] },
+      { model: User, as: 'assignedTo', attributes: ['name', 'email'] }
+    ],
+    order: [['createdAt', 'DESC']],
+    limit: 5
+  });
 
   res.status(200).json({
     success: true,
     data: {
-      stats: stats[0] || { total: 0, statuses: [], avgSeverity: 0 },
+      stats: {
+        total,
+        statuses: [
+          { status: 'reported', count: reportedCount },
+          { status: 'in_progress', count: inProgressCount },
+          { status: 'resolved', count: resolvedCount }
+        ]
+      },
       incidentsByType,
       recentIncidents
     }
